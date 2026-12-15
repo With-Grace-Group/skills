@@ -1,16 +1,17 @@
 # With Grace for Claude
 
 This connects Claude, the AI assistant at [claude.ai](https://claude.ai), to
-your With Grace account. Once it is on, Claude can help you keep your Asana
-tasks tidy and work on the pages inside portal.wgrace.co.
+your With Grace account. It is for our clients: landowners we build with and
+villa owners.
 
-It is for the With Grace team. It is not available to clients or villa buyers
-yet. [See who it is for](#who-this-is-for).
+Once it is on, Claude can find the pages With Grace has shared with you in the
+portal, such as progress reports, plans and proposals, read them and answer
+your questions about them. You only ever see your own project's pages.
 
-You need a Claude account, and you only ever see what belongs to you. There is
-nothing to download. "MCP" is the name of the technology that links the two.
+You need a Claude account and the email address With Grace has for you. There
+is nothing to download. "MCP" is the name of the technology that links the two.
 
-## How to install With Grace MCP
+## How to connect
 
 1. **Add With Grace to Claude.** Open
    [this link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=With%20Grace&connectorUrl=https%3A%2F%2Fmcp.wgrace.co%2Fmcp)
@@ -23,38 +24,37 @@ nothing to download. "MCP" is the name of the technology that links the two.
    find With Grace in the list and switch it on. A With Grace sign in page
    opens. Use the email address With Grace has for you.
 
-Then start a new chat in Claude and type a question.
+Then start a new chat in Claude and ask a question.
 [Here are some to try](#try-it).
 
 If your company has a Claude Team or Enterprise plan, the person who manages it
 has to do step 1 once for everyone. After that you only need step 2.
 
+If With Grace gave you a read only API key instead, see
+[With a read only API key](#with-a-read-only-api-key).
+
 If anything does not work, email [hello@wgrace.co](mailto:hello@wgrace.co) and
 we will help you through it.
 
-## Who this is for
+## What Claude can do for you
 
-**The With Grace team**, signed in with a wgrace.co email. Claude can:
+- List the pages shared with you on your project.
+- Read any of them, summarise it, and answer questions about what it says.
+- Compare two of them, for example this month's report with last month's.
 
-- read your Asana hygiene list and help you give each task an owner, a start
-  date and a due date (or park it as Pending or Draft), five tasks at a time,
-  saving only what you approve
-- work on village pages, villa rooms, studio proposals, the CRM pipeline, room
-  documents and ads production in portal.wgrace.co
-
-**Clients and villa buyers:** not available yet. If you connect, Claude will
-tell you so.
+Claude only reports what your pages actually say. If something has not been
+written down yet, it tells you so rather than guessing. Nothing is changed
+without your yes, and a read only API key cannot change anything at all.
 
 ## Try it
 
-> Help me tidy my Asana tasks, one at a time.
+> What pages has With Grace shared with me?
 
-> Which of my tasks are missing a due date?
+> Summarise the latest progress report for my project.
 
-> Mark the Sanctuary handover task as done.
+> What does the proposal say about the payment schedule?
 
-Claude only reports what Asana and the portal actually hold. If a date or a
-figure has not been recorded, it tells you so.
+> What changed between the last two reports?
 
 ## Help
 
@@ -66,6 +66,9 @@ signed in with and what you asked Claude, and we will take it from there.
 # For technical users
 
 Everything below is optional. If the two steps at the top worked, you are done.
+
+Working at With Grace? Your own steps are on the
+[Connect page](https://portal.wgrace.co/connect).
 
 ## Other ways to connect
 
@@ -198,28 +201,16 @@ curl -H "Authorization: Bearer YOUR_KEY" https://portal.wgrace.co/api/tokens
 ```
 
 Claude on the web (claude.ai) cannot take a key. There you add the connector
-and sign in, as at the top of this page. To stop a key, revoke it under
-**Settings**, then **Connect**, or ask a With Grace super admin to revoke it.
-
-## Add the skill
-
-The connector gives your assistant the tools. [SKILL.md](SKILL.md) tells it how
-to use them well: Asana first, five tasks at a time, and nothing saved without your yes.
-
-For Claude Code, clone this repository into your skills directory:
-
-```bash
-git clone https://github.com/With-Grace-Group/skills.git \
-  ~/.claude/skills/withgrace
-```
-
-For anything else, paste the contents of `SKILL.md` into your assistant's
-instructions.
+and sign in, as at the top of this page. To stop a key, revoke it at
+[portal.wgrace.co/connect](https://portal.wgrace.co/connect), or ask With Grace
+to revoke it.
 
 ## Managing access
 
-Sign in, open **Settings**, then **Connect**, to see every credential on your
-account and revoke any of them. Revocation takes effect on the next request.
+Open [portal.wgrace.co/connect](https://portal.wgrace.co/connect) and sign in to
+see every credential on your account and revoke any of them. Revocation takes
+effect on the next request. A With Grace super admin can also revoke one for
+you: email [hello@wgrace.co](mailto:hello@wgrace.co).
 
 A client that signs in through the browser gets its own credential, so revoking
 it leaves the others alone. A token you create by hand and paste into several
@@ -229,8 +220,8 @@ them at once.
 ### Connecting something that has no browser
 
 A script or a scheduled job cannot sign in interactively. Sign in once on a
-machine that can, then reuse the credential, or create a token under
-**Settings**, then **Connect**, and send it as a header:
+machine that can, then reuse the credential, or use a read only API key from
+With Grace, and send it as a header:
 
 ```
 Authorization: Bearer YOUR_TOKEN
@@ -260,8 +251,9 @@ ours. An unauthenticated request to the connector answers `401` with a
 means something between you and us refused the connection, which is common from
 inside sandboxed containers.
 
-**Claude says With Grace is not available for your account.** The connector
-is for the With Grace team for now. Sign in with your wgrace.co email.
+**Claude says With Grace is not available for your account.** Your account is
+not set up for Claude yet. Email [hello@wgrace.co](mailto:hello@wgrace.co) with
+the address you signed in with, and we will set it up.
 
 ## Support
 
