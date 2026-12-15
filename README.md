@@ -163,6 +163,44 @@ codex mcp login withgrace
 
 Check with `codex mcp get withgrace`.
 
+### With a read only API key
+
+A With Grace super admin can make you a read only API key. It does not expire,
+and it only reads: your assistant sees what your own sign in shows you, and
+nothing it does can change anything. Keep it private, like a password.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http --scope user withgrace https://mcp.wgrace.co/mcp \
+  --header "Authorization: Bearer YOUR_KEY"
+```
+
+**Claude Desktop** needs Node 20 or newer. Add this to
+`claude_desktop_config.json`, then restart Claude:
+
+```json
+{
+  "mcpServers": {
+    "withgrace": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.wgrace.co/mcp", "--header", "Authorization:${WG_KEY}"],
+      "env": { "WG_KEY": "Bearer YOUR_KEY" }
+    }
+  }
+}
+```
+
+**A script** reads the portal's API as you:
+
+```bash
+curl -H "Authorization: Bearer YOUR_KEY" https://portal.wgrace.co/api/tokens
+```
+
+Claude on the web (claude.ai) cannot take a key. There you add the connector
+and sign in, as at the top of this page. To stop a key, revoke it under
+**Settings**, then **Connect**, or ask a With Grace super admin to revoke it.
+
 ## Add the skill
 
 The connector gives your assistant the tools. [SKILL.md](SKILL.md) tells it how
